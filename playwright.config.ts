@@ -24,7 +24,7 @@ export default defineConfig({
   webServer: {
     command: `node scripts/e2e-reset-db.mjs && next dev --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    env: { TURSO_DATABASE_URL: DB, TURSO_AUTH_TOKEN: "" },
+    env: { TURSO_DATABASE_URL: DB, TURSO_AUTH_TOKEN: "", PHOTOS_DIR: ".photos-e2e" },
     // Always start fresh: a reused server would point at whatever database it was started with.
     reuseExistingServer: false,
     timeout: 120_000,

@@ -11,6 +11,7 @@ const PAGES: [string, string][] = [
   ["/locations", "儲位"],
   ["/import", "訂單匯入"],
   ["/export", "更新蝦皮庫存"],
+  ["/list", "上架"],
 ];
 
 for (const [path, heading] of PAGES) {
