@@ -56,6 +56,13 @@ pnpm run deploy  # 部署到 Cloudflare（需先 `pnpm wrangler login`；`pnpm d
   TURSO_DATABASE_URL=$(turso db show cangku-hub --url) TURSO_AUTH_TOKEN=$(turso db tokens create cangku-hub) pnpm db:migrate
   ```
 
+## 照片（上架草稿）
+
+- 正式環境存在 R2，Worker binding 名稱 `PHOTOS`；匯出平台上架檔時用 `PHOTOS_PUBLIC_URL`（bucket 的公開網址）組圖片連結。
+- 本機 `pnpm dev` 沒有 Cloudflare binding，照片存在專案下的 `.photos/`（不進版控）；E2E 用 `.photos-e2e/`。
+- 照片在手機端壓成 JPEG（長邊 1600px、約 1.5 MB 以下），伺服器再以檔頭檢查只收 JPG/PNG、2 MB 以下。檔名是 128 位元隨機字串。
+- R2 還沒設定前部署也不會壞：上傳照片會顯示「照片儲存空間還沒設定好」。
+
 ## 技術備註
 
 - Next.js 16（Turbopack）。`cacheComponents` 未開啟。
