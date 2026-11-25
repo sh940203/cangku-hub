@@ -32,3 +32,7 @@ samples/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local photo storage (next dev, e2e)
+/.photos/
+/.photos-e2e/
