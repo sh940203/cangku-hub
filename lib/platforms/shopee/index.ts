@@ -1,6 +1,7 @@
 import { parseOrderRows } from "../shared/parse-orders";
 import type { PlatformAdapter } from "../types";
 import { shopeeColumnsReady, shopeeOrderColumns } from "./columns";
+import { SHOPEE_SHIPPING_CHANNELS } from "./mass-upload";
 import { parseSalesInfo, salesInfoEdits } from "./sales-info";
 
 export const shopee: PlatformAdapter = {
@@ -17,4 +18,5 @@ export const shopee: PlatformAdapter = {
     parse: parseSalesInfo,
     edits: salesInfoEdits,
   },
+  shippingChannels: SHOPEE_SHIPPING_CHANNELS,
 };

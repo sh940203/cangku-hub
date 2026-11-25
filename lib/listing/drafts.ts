@@ -1,7 +1,7 @@
 // Listing drafts (上架草稿): photos and facts collected on the phone before any product exists.
 import { and, desc, eq, sql } from "drizzle-orm";
 import type { Db } from "@/db";
-import { listingDrafts } from "@/db/schema";
+import { type LISTING_KINDS, listingDrafts } from "@/db/schema";
 import { MAX_PHOTOS_PER_DRAFT } from "@/lib/photos/image";
 
 export class DraftError extends Error {}
@@ -14,6 +14,8 @@ export type DraftFields = {
   widthCm: number | null;
   heightCm: number | null;
   locationId: number | null;
+  kind: (typeof LISTING_KINDS)[number] | null;
+  shippingChannels: string[];
 };
 
 export async function createDraft(db: Db): Promise<number> {

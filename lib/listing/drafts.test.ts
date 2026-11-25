@@ -15,7 +15,7 @@ describe("listing drafts", () => {
   it("creates an empty draft and saves its fields", async () => {
     const [loc] = await db.insert(locations).values({ code: "4F-S-01", floor: "4F", zone: "S" }).returning();
     const id = await createDraft(db);
-    expect(await getDraft(db, id)).toMatchObject({ photoKeys: [], status: "draft" });
+    expect(await getDraft(db, id)).toMatchObject({ photoKeys: [], status: "draft", kind: null, shippingChannels: [] });
     await updateDraft(db, id, {
       referenceText: "https://example.com/item",
       notes: "鋅合金 手柄",
@@ -24,8 +24,17 @@ describe("listing drafts", () => {
       widthCm: 28,
       heightCm: 7.5,
       locationId: loc.id,
+      kind: "weapon",
+      shippingChannels: ["30005", "30015"],
     });
-    expect(await getDraft(db, id)).toMatchObject({ notes: "鋅合金 手柄", weightG: 1750, heightCm: 7.5, locationId: loc.id });
+    expect(await getDraft(db, id)).toMatchObject({
+      notes: "鋅合金 手柄",
+      weightG: 1750,
+      heightCm: 7.5,
+      locationId: loc.id,
+      kind: "weapon",
+      shippingChannels: ["30005", "30015"],
+    });
     expect((await listDrafts(db)).map((d) => d.id)).toEqual([id]);
   });
 

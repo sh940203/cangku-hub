@@ -68,10 +68,17 @@ test("save the facts and see them in the list", async ({ page }) => {
   await page.locator('input[name="lengthCm"]').fill("131");
   await page.locator('input[name="widthCm"]').fill("32.5");
   await page.locator('input[name="heightCm"]').fill("7.5");
+  await page.getByLabel("刀劍槍械").check();
+  await page.getByLabel("7-ELEVEN").check();
+  await page.getByLabel("蝦皮店到店", { exact: true }).check();
   await page.getByRole("button", { name: "儲存草稿" }).click();
   await expect(page.getByText("已儲存。")).toBeVisible();
   await page.reload();
   await expect(page.locator('input[name="widthCm"]')).toHaveValue("32.5");
+  await expect(page.getByLabel("刀劍槍械")).toBeChecked();
+  await expect(page.getByLabel("7-ELEVEN")).toBeChecked();
+  await expect(page.getByLabel("蝦皮店到店", { exact: true })).toBeChecked();
+  await expect(page.getByLabel("全家")).not.toBeChecked();
 
   await page.goto("/list");
   const row = page.getByRole("link", { name: /魔戒 索倫之劍/ });

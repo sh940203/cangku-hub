@@ -31,6 +31,8 @@ export interface PlatformAdapter {
   parseOrders(rows: Record<string, unknown>[]): ParseResult;
   /** Product/stock template, when the platform's has been confirmed. */
   listings?: ListingTemplate;
+  /** Shipping channels a new listing can turn on, when the platform's upload template has been confirmed. */
+  shippingChannels?: readonly { id: string; label: string }[];
 }
 
 /** One platform variation from a product/stock export. Product data only, no customer data. */
