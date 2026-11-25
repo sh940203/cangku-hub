@@ -24,6 +24,9 @@ export const MOVEMENT_REASONS = [
   "adjust",
   "initial",
 ] as const;
+// Listing draft kinds: each has its own copy layout and fixed notices (docs: 上架文案風格).
+export const LISTING_KINDS = ["weapon", "figure", "car", "used", "other"] as const;
+
 export const MOVEMENT_REF_TYPES = ["order_item", "import_batch", "manual"] as const;
 
 const createdAt = () =>
@@ -194,6 +197,9 @@ export const listingDrafts = sqliteTable("listing_drafts", {
   widthCm: real("width_cm"),
   heightCm: real("height_cm"),
   locationId: integer("location_id").references(() => locations.id),
+  kind: text("kind", { enum: LISTING_KINDS }),
+  // Platform shipping channel IDs ticked for this draft (at least one is needed to export).
+  shippingChannels: text("shipping_channels", { mode: "json" }).$type<string[]>().notNull().default(sql`'[]'`),
   generated: text("generated", { mode: "json" }).$type<Record<string, unknown>>(),
   status: text("status", { enum: ["draft", "generated", "confirmed", "exported"] })
     .notNull()
